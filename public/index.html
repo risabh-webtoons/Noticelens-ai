@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NoticeLens AI turns college notices into clear, actionable information." />
+  <title>NoticeLens AI | College Notice Intelligence</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">N</span><span>NoticeLens <small>AI</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-view="upload"><span>＋</span> Scan a notice</button>
+      <button class="nav-item" data-view="notices"><span>▤</span> Notice library</button>
+      <button class="nav-item" data-view="deadlines"><span>◷</span> Deadlines</button>
+      <button class="nav-item" data-view="conflicts"><span>◇</span> Date overlaps</button>
+      <div class="sidebar-bottom">
+        <div class="mini-card"><span class="pulse"></span><div><b>AI engine</b><small id="ai-status">Checking connection…</small></div></div>
+        <div class="profile"><div class="avatar">S</div><div><b>Demo workspace</b><small>Student / Faculty</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">COLLEGE NOTICE INTELLIGENCE</div><h1 id="page-title">Your notice command centre</h1></div>
+        <div class="top-actions"><select id="role-select" aria-label="Choose role"><option>Student</option><option>Faculty</option></select><button class="primary small" id="top-upload">＋ New notice</button></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome"><div><div class="eyebrow light">WELCOME TO NOTICELENS</div><h2>Less searching.<br/><em>More knowing.</em></h2><p>Turn scattered college notices into clear next steps.</p><button class="white-button" data-go="upload">Scan your first notice <span>→</span></button></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="doc-float"><span>✦</span><b>Notice analyzed</b><small>Key dates · Eligibility · Actions</small><div class="doc-line"></div><div class="doc-line short"></div><div class="doc-tag">AI INSIGHT</div></div><div class="spark spark-a">✳</div><div class="spark spark-b">✦</div></div></div>
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-icon purple">▤</span><small>Notices scanned</small><b id="stat-notices">0</b><span class="stat-foot">In your notice library</span></div>
+          <div class="stat-card"><span class="stat-icon orange">◷</span><small>Upcoming deadlines</small><b id="stat-deadlines">0</b><span class="stat-foot">Dates extracted by AI</span></div>
+          <div class="stat-card"><span class="stat-icon green">✓</span><small>Action items</small><b id="stat-actions">0</b><span class="stat-foot">Things to follow up</span></div>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">YOUR WORKSPACE</div><h3>Quick actions</h3></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="upload"><span class="quick-icon purple">＋</span><b>Scan a notice</b><small>Upload a PDF or image</small><span class="arrow">↗</span></button>
+          <button class="quick-card" data-go="notices"><span class="quick-icon blue">▤</span><b>Explore library</b><small>Review analyzed notices</small><span class="arrow">↗</span></button>
+          <button class="quick-card" data-go="deadlines"><span class="quick-icon orange">◷</span><b>View deadlines</b><small>See dates extracted from notices</small><span class="arrow">↗</span></button>
+          <button class="quick-card" data-go="conflicts"><span class="quick-icon green">◇</span><b>Check date overlaps</b><small>Spot shared dates across notices</small><span class="arrow">↗</span></button>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>Latest notices</h3></div><button class="text-button" data-go="notices">View all →</button></div>
+        <div id="recent-notices" class="notice-list empty-state">No notices yet. Scan a college notice to get started.</div>
+      </section>
+
+      <section class="view" id="view-upload">
+        <div class="page-intro"><div class="eyebrow">AI-POWERED EXTRACTION</div><h2>Give your notice a second look.</h2><p>Upload a college PDF or clear image. NoticeLens will extract key information and turn it into useful actions.</p></div>
+        <form id="upload-form" class="upload-panel">
+          <label class="dropzone" for="notice-file"><span class="upload-symbol">↑</span><b>Drop your notice here, or <u>browse files</u></b><small>PDF, PNG, JPG or WEBP · Maximum 8 MB</small><input id="notice-file" name="notice" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/*" required /></label>
+          <div class="file-picked" id="file-picked">No file selected</div>
+          <button class="primary" id="analyze-button" type="submit">✦ Analyze with Grok AI</button>
+          <p class="fine-print">Your file is processed by this server. AI-extracted dates and eligibility should be verified against the original notice.</p>
+        </form>
+        <div id="analysis-result"></div>
+      </section>
+
+      <section class="view" id="view-notices">
+        <div class="page-intro"><div class="eyebrow">YOUR NOTICE LIBRARY</div><h2>Everything important, in one place.</h2><p>Search and revisit notices analyzed in this workspace.</p></div>
+        <input class="search" id="notice-search" placeholder="Search notices by title, category or keyword…" />
+        <div id="all-notices" class="notice-list empty-state">Loading notices…</div>
+      </section>
+
+      <section class="view" id="view-deadlines">
+        <div class="page-intro"><div class="eyebrow">NEVER MISS A DATE</div><h2>Deadline overview.</h2><p>Dates found in saved notices. Confirm each date with the original notice.</p></div>
+        <div id="deadline-list" class="deadline-list empty-state">Connect MongoDB and scan notices to build your deadline list.</div>
+      </section>
+
+      <section class="view" id="view-conflicts">
+        <div class="page-intro"><div class="eyebrow">SCHEDULE AWARENESS</div><h2>Spot date overlaps.</h2><p>Find notices that mention the same calendar dates. A shared date is a review flag, not proof of a conflict.</p></div>
+        <div id="conflict-list" class="notice-list empty-state">Checking saved notices…</div>
+      </section>
+      <footer>NoticeLens AI <span>·</span> Built to make campus communication clearer.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="ask-modal"><div class="modal"><button class="modal-close" id="close-modal">×</button><div class="eyebrow">ASK YOUR NOTICE</div><h3 id="modal-title">Ask a question</h3><p>Answers are grounded in the saved notice. Always verify critical information with the original.</p><form id="ask-form"><input id="ask-question" placeholder="e.g. What documents do I need?" required/><button class="primary">Ask Grok AI →</button></form><div id="ask-answer"></div></div></div>
+  <script src="/app.js"></script>
+</body>
+</html>

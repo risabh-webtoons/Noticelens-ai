@@ -1,5 +1,5 @@
 # NoticeLens AI
-
+**Live Website:** [https://noticelens-ai.onrender.com](https://noticelens-ai.onrender.com)
 A college notice intelligence web app. Upload a college notice as a PDF or image, extract its text, ask xAI Grok to structure the information, and save it to MongoDB.
 
 ## Features in this starter
@@ -36,7 +36,7 @@ A college notice intelligence web app. Upload a college notice as a PDF or image
    npm run dev
    ```
 
-8. Open http://localhost:3000
+8. Open [https://noticelens-ai.onrender.com](https://noticelens-ai.onrender.com)
 
 ## Environment variables
 - `PORT`: local server port (default 3000)
